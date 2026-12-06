@@ -11,6 +11,7 @@
 <style>
 * {
   font-family: Calibri, sans-serif;
+  font-size: 16px;
 }
 
 html, body {
@@ -35,26 +36,12 @@ p {
         #5edabb 100%);
 }
 
-
 main {
   flex: 1;                   /* takes all space between header and footer */
   min-height: 0;             
   display: flex;
   flex-direction: column;
 }
-
-/*nav {
-  padding: 30px;
-}
-
-nav a {
-  font-weight: bold;
-  color: #2c3e50;
-}
-
-main {
-  flex: 1;
-}*/
 
 body {
   margin: 0;

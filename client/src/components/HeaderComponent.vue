@@ -2,7 +2,7 @@
   <header class="header">
     <nav>
       <router-link to="/">Home</router-link> |
-      <router-link to="/signup">SignUp</router-link>
+      <router-link to="/contacts">Contacts</router-link>
     </nav>
   </header>
 </template>
@@ -18,20 +18,26 @@ export default {
 header {
   background-color: #b5d9e7;
   border-radius: 12px;
-  height: 10%;
   display: flex;
   align-items: center;
-  padding: 0 10px 0 20px;
+  margin: 0.5em;
   font-weight: bold;
   justify-content: center;
   /*Header stays above every element*/
 }
 
+nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0.2em;
+}
+
 nav a {
-  padding: 15px; /*Padding for home and addpost buttons*/
+  padding: 0.2em;
   text-transform: uppercase;
   text-decoration: none;
-  font-size: 25px;
+  font-size: 1.5em;
   color: #34495e;
 }
 
@@ -39,17 +45,16 @@ nav a:hover {
   /*Pseudo class*/
   background-color: #87a3ad;
   color: #000000;
-  border-radius: 6px;
+  border-radius: 0.5em;
 }
 
 nav a.router-link-exact-active {
-  color:#0099d1;
+  color: #0073d1;
 }
 
 @media (max-width: 600px) {
   nav a {
-    font-size: 20px;
-    padding: 8px;
+    font-size: 1.25em;
   }
 }
 </style>
