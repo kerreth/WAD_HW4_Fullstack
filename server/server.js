@@ -128,6 +128,22 @@ app.post('/api/posts', async(req, res) => {
     }
 })
 
+// Fetching all posts
+app.get('/api/posts', async(req, res) => {
+    try {
+        console.log("New GET request for all posts has arrived");
+
+        const posts = await pool.query(
+            "SELECT * FROM posts ORDER BY posted_at DESC"
+        );
+
+        res.json(posts.rows);
+    } catch (err) {
+        console.error(err.message);
+        res.status(500).json("Could not fetch posts");
+    }
+})
+
 // Fetching a single post
 app.get('/api/posts/:id', async(req, res) => {
     try {
@@ -209,3 +225,18 @@ app.delete('/api/posts/:id', async(req, res) => {
     }
 })
 
+// Deleting all posts
+app.delete('/api/posts', async(req, res) => {
+    try {
+        console.log("Delete all posts request has arrived");
+
+        const deleteposts = await pool.query(
+            "DELETE FROM posts"
+        );
+
+        res.json(deleteposts);
+    } catch (err) {
+        console.error(err.message);
+        res.status(500).json("Could not delete posts");
+    }
+});
