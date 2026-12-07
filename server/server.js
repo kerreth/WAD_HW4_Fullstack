@@ -108,3 +108,22 @@ app.get('/auth/logout', (req, res) => {
     console.log('delete jwt request arrived');
     res.status(202).clearCookie('jwt').json({ "message": "cookie cleared" }).send
 });
+
+
+app.post('/api/posts', async(req, res) => {
+    console.log("New POST request has arrived in posts")
+    const post = req.body;
+    if (!post.body || !post.body.trim()) {
+        console.log("Post body empty")
+        return res.status(400).json("Post body is required");
+    }
+    try {
+        const newpost = await pool.query(
+            "INSERT INTO posts(body) values ($1) RETURNING *", [post.body]
+        );
+        res.status(201).json(newpost.rows[0]);
+    } catch (err) {
+        console.error(err.message);
+        res.status(500).json("Could not add post");
+    }
+})

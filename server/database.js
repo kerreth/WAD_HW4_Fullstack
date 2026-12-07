@@ -33,9 +33,23 @@ const createTblQuery = `
         password VARCHAR(200) NOT NULL 
     );`;
 
+    // TIMESTAMPTZ makes it easy for us to store dates and takes care of creating the date when the post is created. It is easy to interpret this date when rendering posts.
+const createPostsTblQuery = `
+    CREATE TABLE IF NOT EXISTS "posts" (
+        "id" SERIAL PRIMARY KEY,
+        "body" VARCHAR(300) NOT NULL,
+        "posted_at" TIMESTAMPTZ NOT NULL DEFAULT now()
+    );`;
+
 execute(createTblQuery).then(result => {
     if (result) {
         console.log('Table "users" is created');
+    }
+});
+
+execute(createPostsTblQuery).then(result => {
+    if (result) {
+        console.log('Table "posts" is created');
     }
 });
 
