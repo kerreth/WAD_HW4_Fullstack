@@ -3,14 +3,15 @@
     <HeaderComponent />
     <section class="addPostBox">
       <h1 class="heading">Add Post</h1>
-      
-      <label for="body">
-        <span> Body </span>
-        <input id="body" type="text" name="body" v-model="post.body" required maxlength="300">
-      </label>
+      <form @submit.prevent="addPost">
+        <label for="body">
+            <span> Body </span>
+            <input id="body" type="text" name="body" placeholder="Body" v-model="post.body" required maxlength="300">
+        </label>
 
-      <button @click="addPost" class="">Add</button>
-      <p v-if="this.error" class="error">{{ this.error }}</p>
+        <button>Add</button>
+      </form>
+      <p v-if="error" class="error">{{ error }}</p>
     </section>
     <FooterComponent />
   </section>
@@ -46,8 +47,9 @@ export default {
             }, 
             body: JSON.stringify(data)
         })
-        .then((response) => {
-            console.log(response.json)
+        .then(async (response) => {
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || result);
             this.$router.push('/')
         })
         .catch((err) => {
@@ -80,7 +82,6 @@ export default {
 .addPostBox>.heading {
   font-weight: bold;
   font-size: 25px;
-  margin: 0;
 }
 
 .addPostBox>p {
@@ -105,7 +106,7 @@ input {
   color: #c62828;
   font-size: 13px;
   text-align: left;
-  padding-left: 20px;
+  padding-left: 35px;
   margin: 0;
 }
 

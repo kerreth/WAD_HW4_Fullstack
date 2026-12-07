@@ -109,7 +109,7 @@ app.get('/auth/logout', (req, res) => {
     res.status(202).clearCookie('jwt').json({ "message": "cookie cleared" }).send
 });
 
-
+// Creating a post
 app.post('/api/posts', async(req, res) => {
     console.log("New POST request has arrived in posts")
     const post = req.body;
@@ -127,3 +127,85 @@ app.post('/api/posts', async(req, res) => {
         res.status(500).json("Could not add post");
     }
 })
+
+// Fetching a single post
+app.get('/api/posts/:id', async(req, res) => {
+    try {
+        console.log("New get request for a single post has arrived in posts");
+        const id = req.params.id;
+
+        if (!Number.isInteger(Number(id))) {
+            res.status(400).json("Invalid post id.");
+            return;
+        }
+
+        const posts = await pool.query(
+            "SELECT * FROM posts WHERE id = $1", [id]
+        );
+
+        if (posts.rows.length === 0) {
+            res.status(404).json("Post not found.")
+            return;
+        }
+
+        res.json(posts.rows[0]);
+    } catch (err) {
+        console.error(err.message);
+        res.status(500).json("Could not find post");
+    }
+})
+
+// Updating a single post
+app.put('/api/posts/:id', async(req, res) => {
+    try {
+        console.log("Request has arrived for updating a post")
+        const id = req.params.id;
+
+        if (!Number.isInteger(Number(id))) {
+            res.status(400).json("Invalid post id.");
+            return;
+        }
+
+        const post = req.body;
+        const updatedPost = await pool.query(
+            "UPDATE posts SET body = $2 WHERE id = $1 RETURNING *", [id, post.body]
+        );
+
+        if (updatedPost.rows.length === 0) {
+            res.status(404).json("Post not found.")
+            return;
+        }
+
+        res.json(updatedPost.rows[0]);
+    } catch (err) {
+        console.error(err.message);
+        res.status(500).json("Could not update post");
+    }
+})
+
+// Deleting a post
+app.delete('/api/posts/:id', async(req, res) => {
+    try {
+        console.log("Request has arrived for deleting a post")
+        const id = req.params.id;
+
+        if (!Number.isInteger(Number(id))) {
+            res.status(400).json("Invalid post id.");
+            return;
+        }
+
+        const deletedPost = await pool.query(
+            "DELETE FROM posts WHERE id = $1 RETURNING *", [id]
+        );
+
+        if (deletedPost.rows.length === 0) {
+            return res.status(404).json("Post not found.");
+        }
+
+        res.json(deletedPost.rows[0]);
+    } catch (err) {
+        console.error(err.message);
+        res.status(500).json("Could not delete post");
+    }
+})
+
