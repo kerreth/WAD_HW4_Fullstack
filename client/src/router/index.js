@@ -5,6 +5,7 @@ import LogInView from '@/views/LogInView.vue';
 import MainView from '@/views/MainView.vue';
 import auth from "../auth";
 import AddPostView from '@/views/AddPostView.vue';
+import APostView from '@/views/APostView.vue';
 
 const routes = [
   {
@@ -24,6 +25,19 @@ const routes = [
     path: '/addPost',
     name: 'addPost',
     component: AddPostView,
+    beforeEnter: async (to, from, next) => {
+      let authResult = await auth.authenticated();
+      if (!authResult) {
+        next('/login')
+      } else {
+        next();
+      }
+    }
+  },
+  {
+    path: '/APost/:id',
+    name: 'APost',
+    component: APostView,
     beforeEnter: async (to, from, next) => {
       let authResult = await auth.authenticated();
       if (!authResult) {
