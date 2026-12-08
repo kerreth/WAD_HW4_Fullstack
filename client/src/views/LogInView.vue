@@ -172,14 +172,19 @@ input {
 }
 
 button {
-  background-color: #3487a8;
+  background-color: #123d4c;
   color: white;
   padding: 10px 22px;
   border: none;
+  font-weight: bold;
   border-radius: 12px;
   cursor: pointer;
   margin-top: 0.5em;
   font-size: 1em;
+}
+
+button:hover {
+  background-color: #6588a0;
 }
 
 .buttons {

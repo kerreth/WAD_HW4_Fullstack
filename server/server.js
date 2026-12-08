@@ -183,6 +183,11 @@ app.put('/api/posts/:id', async(req, res) => {
         }
 
         const post = req.body;
+        if (!post.body || !post.body.trim()) {
+            console.log("Post body empty")
+            return res.status(400).json("Post body is required");
+        }
+        
         const updatedPost = await pool.query(
             "UPDATE posts SET body = $2 WHERE id = $1 RETURNING *", [id, post.body]
         );

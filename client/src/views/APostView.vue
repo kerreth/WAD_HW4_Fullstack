@@ -2,7 +2,7 @@
   <section class="APostPage">
     <HeaderComponent />
     <section class="APostBox">
-      <h1 class="heading">A Post</h1>
+      <h1 class="heading">A Post #{{ post.id }}</h1>
       <form @submit.prevent="updatePost">
         <label for="body">
             <span> Body </span>
@@ -145,16 +145,20 @@ input {
 }
 
 button {
-  background-color: #3487a8;
+  background-color: #123d4c;
   color: white;
   padding: 10px 22px;
   border: none;
+  font-weight: bold;
   border-radius: 12px;
   cursor: pointer;
   margin-top: 0.5em;
   font-size: 1em;
 }
 
+button:hover {
+  background-color: #6588a0;
+}
 
 label {
   display: flex;
@@ -166,7 +170,6 @@ label {
 
 label span {
   margin-right: 0.5em;
-  ;
 }
 
 .buttons {

@@ -18,7 +18,11 @@ export default {
 
   computed: {
     formattedDate() {
-      return new Date(this.post.posted_at).toLocaleDateString("en-GB");
+      return new Date(this.post.posted_at).toLocaleDateString("en-US", {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+      });
     }
   },
 
@@ -54,7 +58,7 @@ export default {
 
 .post-date {
   color: #34495e;
-  font-size: 0.9em;
+  font-size: 1.1em;
 }
 
 .post-body {
